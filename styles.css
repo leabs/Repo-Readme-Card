@@ -345,13 +345,22 @@ input[type="range"] {
 }
 
 .repo-heading h2 {
-  color: var(--accent);
   font-size: clamp(16px, 2.4vw, 21px);
   font-weight: 800;
   line-height: 1.25;
   margin: 0;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.repo-heading a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.repo-heading a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .badge {

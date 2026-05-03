@@ -8,13 +8,15 @@ Theme options include Midnight, Porcelain, Forest, Ocean, Sunset, Ember, Coral, 
 
 The sparkline is generated from recent public stargazer timestamps when GitHub exposes them. If that is unavailable, it falls back to recent commit activity, then to a deterministic repo-specific curve so each repository still gets a distinct card.
 
-The current snippet uses a placeholder render URL:
+The generated README snippet uses the Vercel-hosted SVG render endpoint:
 
 ```md
-https://repo-card.example/render
+https://repo-readme-card.vercel.app/api/card
 ```
 
-That keeps the prototype frontend-only. A production version would add an image rendering API that turns the same query parameters into a PNG or SVG card.
+That endpoint returns an SVG image that GitHub READMEs can render.
+
+In the app preview, the repository title links directly to the GitHub repository. In README embeds, the generated Markdown also wraps the whole card in the repository link for reliable GitHub rendering.
 
 ## Deploying on Vercel
 

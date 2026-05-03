@@ -9,10 +9,12 @@ const privateToggle = document.querySelector("#private-toggle");
 const copyButton = document.querySelector("#copy-button");
 const snippetOutput = document.querySelector("#snippet-output");
 const sparkPaths = document.querySelectorAll("#sparkline .spark, #sparkline .spark-shadow");
+const appBaseUrl = "https://repo-readme-card.vercel.app";
 
 const fields = {
   owner: document.querySelector("#repo-owner"),
   name: document.querySelector("#repo-name"),
+  link: document.querySelector("#repo-link"),
   badge: document.querySelector("#repo-badge"),
   description: document.querySelector("#repo-description"),
   language: document.querySelector("#repo-language"),
@@ -204,7 +206,7 @@ function updateSnippet() {
     width,
     badge
   });
-  const imageUrl = `https://repo-card.example/render?${params.toString()}`;
+  const imageUrl = `${appBaseUrl}/api/card?${params.toString()}`;
   snippetOutput.value = `[![${currentRepo.owner}/${currentRepo.name}](${imageUrl})](${currentRepo.url})`;
 }
 
@@ -212,6 +214,8 @@ function renderRepo(repo) {
   currentRepo = repo;
   fields.owner.textContent = repo.owner;
   fields.name.textContent = repo.name;
+  fields.link.href = repo.url;
+  fields.link.setAttribute("aria-label", `Open ${repo.owner}/${repo.name} on GitHub`);
   fields.badge.textContent = repo.private ? "Private" : "Public";
   fields.description.textContent = repo.description || "No repository description yet.";
   fields.language.textContent = repo.language || "Code";
