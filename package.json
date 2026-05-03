@@ -1,0 +1,11 @@
+{
+  "name": "repo-readme-card",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "vercel dev",
+    "deploy": "vercel deploy",
+    "deploy:prod": "vercel deploy --prod"
+  },
+  "devDependencies": {}
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Repo Readme Card</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <div class="panel input-panel">
+          <p class="eyebrow">GitHub README embeds</p>
+          <h1 id="app-title">Turn a repo into a polished profile card.</h1>
+          <form id="repo-form" class="repo-form">
+            <label for="repo-input">Repository URL</label>
+            <div class="repo-row">
+              <input
+                id="repo-input"
+                name="repo"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="https://github.com/vercel/next.js"
+                value="https://github.com/vercel/next.js"
+              >
+              <button type="submit">Generate</button>
+            </div>
+            <p id="form-message" class="message" role="status"></p>
+          </form>
+
+          <div class="controls" aria-label="Card options">
+            <label>
+              Theme
+              <select id="theme-select">
+                <option value="dark">Midnight</option>
+                <option value="light">Porcelain</option>
+                <option value="forest">Forest</option>
+                <option value="ocean">Ocean</option>
+                <option value="sunset">Sunset</option>
+                <option value="ember">Ember</option>
+                <option value="coral">Coral</option>
+                <option value="apricot">Apricot</option>
+                <option value="rose-gold">Rose Gold</option>
+                <option value="copper">Copper</option>
+                <option value="dusk">Dusk</option>
+                <option value="ruby">Ruby</option>
+                <option value="mono">Mono</option>
+                <option value="terminal">Terminal</option>
+              </select>
+            </label>
+            <label>
+              Width
+              <input id="width-range" type="range" min="560" max="980" value="840">
+              <span id="width-value">840px</span>
+            </label>
+            <label class="toggle">
+              <input id="private-toggle" type="checkbox" checked>
+              <span>Show badge</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="preview-wrap">
+          <div id="repo-card" class="repo-card theme-dark" style="--card-width: 840px">
+            <div class="repo-main">
+              <div class="repo-heading">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5.5 3.75h10.75a2.5 2.5 0 0 1 2.5 2.5v13.1a.9.9 0 0 1-1.34.79l-3.05-1.7-3.05 1.7a.9.9 0 0 1-.88 0l-3.05-1.7-3.05 1.7a.9.9 0 0 1-1.34-.79V5.75a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                </svg>
+                <h2><span id="repo-owner">piedpiper</span> / <span id="repo-name">middle-out-compression</span></h2>
+                <span id="repo-badge" class="badge">Private</span>
+              </div>
+              <p id="repo-description">A revolutionary middle-out compression algorithm that changes everything.</p>
+              <div class="repo-meta">
+                <span><i id="language-dot"></i><span id="repo-language">Go</span></span>
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.7 2.55 5.17 5.7.83-4.13 4.03.97 5.67L12 16.72 6.91 19.4l.97-5.67L3.75 9.7l5.7-.83L12 3.7Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                  <span id="repo-stars">42.0K</span>
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5a2.5 2.5 0 1 0 0 5m0-5a2.5 2.5 0 0 1 0 5m0-5v5m0 0v3.75A2.75 2.75 0 0 0 9.75 16H14m3-11.5a2.5 2.5 0 1 0 0 5m0-5a2.5 2.5 0 0 1 0 5m0-5v5m0 0V13.25A2.75 2.75 0 0 1 14.25 16H14m0 0v3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  <span id="repo-forks">6.9K</span>
+                </span>
+              </div>
+            </div>
+            <div class="repo-trend" aria-hidden="true">
+              <svg id="sparkline" viewBox="0 0 320 104" preserveAspectRatio="none">
+                <path class="spark-shadow" d="M4 84 C34 78 46 86 72 80 S111 83 130 74 C151 61 142 28 162 26 C179 24 178 51 196 46 S211 18 226 32 S244 22 254 28 S271 8 280 21 S292 14 302 28 S314 20 318 6"/>
+                <path class="spark" d="M4 84 C34 78 46 86 72 80 S111 83 130 74 C151 61 142 28 162 26 C179 24 178 51 196 46 S211 18 226 32 S244 22 254 28 S271 8 280 21 S292 14 302 28 S314 20 318 6"/>
+              </svg>
+              <div class="trend-footer">
+                <span id="trend-label">Star trend</span>
+                <span id="repo-updated">Updated 2 min ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel output-panel">
+          <div class="output-header">
+            <h3>README snippet</h3>
+            <button id="copy-button" type="button">Copy</button>
+          </div>
+          <textarea id="snippet-output" spellcheck="false" aria-label="Generated README markdown"></textarea>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
